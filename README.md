@@ -28,6 +28,7 @@ $$
 - **Near–unit-root**: the sum $ \phi_1 + \phi_2 \approx 0.998 $, which is very close to 1, implying strong persistence.
 
 - **Intercept interpretation**:
+
   - If $ \sum_i \phi_i = 1 $ (unit root), the intercept $ c $ is the per-step drift.
   - If $ \sum_i \phi_i < 1 $ (near-stationary), the long-run mean is
 
@@ -36,7 +37,6 @@ $$
   $$
 
 A small positive $c$ with $\phi_1 + \phi_2 \lesssim 1$ implies a mildly upward long-run level; the per-step drift remains small.
-
 
 ### ARMA(2,0)
 
@@ -47,16 +47,17 @@ The ARMA grid selects ARMA(2,0), which is algebraically the same AR(2) form abov
 - One-step-ahead forecast at time $t$: $\hat{y}_{t+1}$.
 - Position for bar $t$:
   $$
-  s_t = \operatorname{sign}(\hat{y}_t - y_{t-1}) \in \{-1,0,1\},
+  s_t = \mathrm{sign}(\hat{y}_t - y_{t-1}) \in \{-1,0,1\},
   $$
   so we compare the forecast for the current bar to the last realized price (shifted by one bar to avoid look-ahead). The first usable bar uses $s_t=0$.
-- Simple gross return for bar $t$: $r_t = \dfrac{y_t}{y_{t-1}} - 1$.
+- Simple gross return for bar $t$: $r_t = \frac{y_t}{y_{t-1}} - 1$.
 - Strategy return: $r_t^{\text{strat}} = s_{t-1} \cdot r_t$.
 
 ## Results (Charts)
 
 #### Notebook: `AR_AUDUSD_1m.ipynb`
-![AR(2) strategy — IS + OS](<results\AR(2)_AUDUSD_1m.png>)  
+
+![AR(2) strategy — IS + OS](<results/AR(2)_AUDUSD_1m.png>)  
 IS Sharpe: 5.1020, Max Drawdown: 3.08%
 <br>
 OS Sharpe: 6.7007, Max Drawdown: 1.23%
@@ -64,7 +65,8 @@ OS Sharpe: 6.7007, Max Drawdown: 1.23%
 Entire Sharpe: 5.3881, Max Drawdown: 3.08%
 
 #### Notebook: `ARMA_AUDUSD_1m.ipynb`
-![ARMA(2,0) strategy — IS + OS](<results\ARMA(2,0)_AUDUSD_1m.png>)  
+
+![ARMA(2,0) strategy — IS + OS](<results/ARMA(2,0)_AUDUSD_1m.png>)  
 IS Sharpe = 3.11, Drawdown = 3.44%
 <br>
 OS Sharpe = 6.23, Drawdown = 1.84%
@@ -79,5 +81,6 @@ Combined Sharpe = 3.68, Drawdown = 3.44%
 - Sharpe is deceiving, as the data is limited, starting from only 3 months ago, this is prone to overfitting
 
 ## TODO
+
 - VAR(p)
 - State space models
